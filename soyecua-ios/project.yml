@@ -1,0 +1,50 @@
+name: SoyEcua
+options:
+  bundleIdPrefix: com.soyecua
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.3"
+    CURRENT_PROJECT_VERSION: "4"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  SoyEcua:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: SoyEcua
+        excludes:
+          - "**/*.md"
+    info:
+      path: SoyEcua/Info.plist
+    entitlements:
+      path: SoyEcua/SoyEcua.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.soyecua.app
+        PRODUCT_NAME: SoyEcuA
+        INFOPLIST_FILE: SoyEcua/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SoyEcua/SoyEcua.entitlements
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    schemes:
+      SoyEcua:
+        build:
+          targets:
+            SoyEcua: all
+        run:
+          config: Debug
+        archive:
+          config: Release
